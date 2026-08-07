@@ -36,10 +36,6 @@ I build test-backed systems and empirical studies that emphasize causal ablation
 ![Oracle Cloud](https://img.shields.io/badge/Oracle%20Cloud-F80000?style=flat&logo=oracle&logoColor=white)
 ![NVIDIA Nsight](https://img.shields.io/badge/NVIDIA%20Nsight-76B900?style=flat&logo=nvidia&logoColor=white)
 
-## GitHub Activity
-
-![Hill Sudani's GitHub stats](https://github-readme-stats.vercel.app/api?username=Hill-Sudani&show_icons=true&hide_title=true&hide_rank=true&hide_border=true&theme=transparent)
-
 ## Contact
 
 [Email](mailto:hsudani@asu.edu) · [LinkedIn](https://www.linkedin.com/in/hill-sudani-07614038a/) · Portfolio: coming soon
