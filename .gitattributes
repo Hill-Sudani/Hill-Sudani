@@ -1,0 +1,4 @@
+# The assets check byte-diffs committed SVGs against a fresh render.
+# CRLF conversion on checkout would break that on Windows clones, so
+# everything in this repo stays LF in the working tree.
+* text=auto eol=lf

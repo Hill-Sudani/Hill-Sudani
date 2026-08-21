@@ -1,43 +1,161 @@
-# Hill Sudani
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="Hill Sudani — CS junior at Arizona State University, GPA 3.83, graduating May 2028. Mechanistic interpretability, GPU systems, and quantitative research. F-1, CPT-eligible, targeting Summer 2027." src="assets/hero-dark.svg" width="100%">
+</picture>
 
-CS junior at Arizona State University (3.83 GPA) seeking Summer 2027 ML/quant research and SWE internships.  
-I build test-backed systems and empirical studies that emphasize causal ablation, leakage-aware evaluation, deflated Sharpe ratios, and honest negative results—not headline metrics alone.
+<div align="center">
 
-## Featured Projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3600&pause=900&color=F2A93B&vCenter=true&width=720&height=42&lines=derive+the+gradient+by+hand%2C+then+check+it+numerically;take+it+to+the+GPU+and+measure+the+6.04x+slowdown+you+caused;open+the+model+and+prove+the+circuit+causally%2C+with+controls;then+test+whether+it+survives+a+real+pretrained+network">
+  <img alt="derive the gradient by hand, then check it numerically — take it to the GPU and measure the 6.04x slowdown you caused — open the model and prove the circuit causally, with controls — then test whether it survives a real pretrained network" src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3600&pause=900&color=9A6410&vCenter=true&width=720&height=42&lines=derive+the+gradient+by+hand%2C+then+check+it+numerically;take+it+to+the+GPU+and+measure+the+6.04x+slowdown+you+caused;open+the+model+and+prove+the+circuit+causally%2C+with+controls;then+test+whether+it+survives+a+real+pretrained+network">
+</picture>
 
-| Project | What I built | Key result |
+<br>
+
+<img alt="Every repository ships verify.py" src="https://img.shields.io/badge/every_repo_ships-verify.py-F2A93B?style=flat-square&labelColor=0D131C">
+<img alt="38 tests across four repositories" src="https://img.shields.io/badge/tests-38-3FC1C9?style=flat-square&labelColor=0D131C">
+<img alt="Five negative results published rather than buried" src="https://img.shields.io/badge/negative_results-5_published-F2545B?style=flat-square&labelColor=0D131C">
+
+<sub>Images not loading, or using a screen reader? <a href="README-plain.md">README-plain.md</a> is the same content with no images at all.</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-arc-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-arc-light.svg">
+  <img alt="Section: The Arc" src="assets/section-arc-dark.svg" width="100%">
+</picture>
+
+Four of my five repositories are one continuous line of work, not four separate
+projects that happen to share a topic. Each one asks the same question at a lower
+level of the stack, and each one hands the next something it genuinely needed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/arc-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/arc-light.svg">
+  <img alt="The arc, as four numbered stations descending a spine. 01 GRADIENT, nn-from-scratch: can I derive and implement backpropagation with no framework at all? 97.01% MNIST test accuracy. It hands forward a workload whose eight matmuls are known exactly. 02 HARDWARE, cuda-matmul: if I write the matrix multiply myself, can I make that network faster? A 6.04x slowdown. It hands forward the habit of measuring rather than assuming. 03 CIRCUIT, induction-heads: what structure actually forms inside a two-layer transformer? 0.09% accuracy after ablation, down from 99.98%. It hands forward a probe design and a preregistered failure criterion. 04 PRETRAINED, qlora-finetuning: do those circuits exist in real models, and does fine-tuning break them? A rank-1 adapter recovers 80.0% of full fine-tuning. Separated below the arc: stat-arb-kalman, can I tell when my own result is not real? Best net Sharpe 0.184, from the static baseline rather than the Kalman filter the project was built for." src="assets/arc-dark.svg" width="100%">
+</picture>
+
+The connection from **01 to 02** is shared code, not a shared theme:
+`cuda-matmul/nn_integration/` holds genuine derivatives of four files from
+`nn-from-scratch`, with the eight `@` operators replaced by an injectable
+backend. The originals were never modified, and that is a checked fact rather
+than a claim — SHA-256 hashes recorded before the work began still match. Both
+backends produce the same training run, agreeing on final loss to within
+6.6 × 10⁻¹⁰, so the 6.04× slowdown compares two implementations of one
+computation rather than two different computations.
+
+The connection from **03 to 04** is weaker, and is described that way: the
+measurement design transferred, the code did not. Comparing the two codebases,
+the only overlap is import boilerplate.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-repos-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-repos-light.svg">
+  <img alt="Section: Repositories" src="assets/section-repos-dark.svg" width="100%">
+</picture>
+
+| Repository | Stack | Beyond the headline number |
 | --- | --- | --- |
-| [Induction Heads](https://github.com/Hill-Sudani/induction-heads) | Two-layer, attention-only transformer reproducing Anthropic's induction circuit, with causal ablations and a one-layer control. | **99.98%** held-out accuracy; ablating layer-1 induction heads reduced accuracy to **0.09%**. The OOD result missed its preregistered threshold and is reported as such. |
-| [Adaptive Statistical Arbitrage with Kalman Filter](https://github.com/Hill-Sudani/stat-arb-kalman) | Leakage-aware ETF pairs study comparing static OLS, an adaptive Kalman filter, and an MLP under costs and walk-forward validation. | Deflated Sharpe and 2,000-iteration permutation testing correctly rejected an apparently profitable Kalman-filtered strategy (-0.261 vs. 0.184 net Sharpe for the simpler static baseline) that a naive backtest would have missed. |
-| [CUDA-Accelerated Matrix Multiplication](https://github.com/Hill-Sudani/cuda-matmul) | C++/CUDA matrix multiplication with naive and tiled kernels, a cuBLAS baseline, Nsight Compute roofline analysis, and NumPy-network integration. | At N=4096, tiled CUDA ran in **249.851 ms** vs. **36.089 ms** for cuBLAS; the transparent NN binding was **6.04× slower** than NumPy, exposing transfer and launch overhead. |
-| [NumPy Neural Network from Scratch](https://github.com/Hill-Sudani/nn-from-scratch) | A 784–128–64–10 MNIST network with manual forward pass, cross-entropy, backpropagation, SGD, and IDX parsing—no autograd or ML framework. | **97.01%** test accuracy on 10,000 images; finite-difference gradient checks validate the manual backpropagation. |
+| **[induction-heads](https://github.com/Hill-Sudani/induction-heads)** | PyTorch | The layer-0 previous-token head scores 0.988. Ablating that one head — the circuit's *input* — costs 74.54 accuracy points and drags prefix-matching from 0.945 down to 0.211. |
+| **[stat-arb-kalman](https://github.com/Hill-Sudani/stat-arb-kalman)** | pandas · statsmodels · scikit-learn | 2,000 timing permutations per test year, corrected for 15 declared trials. Deflated Sharpe says 10.4%, the permutation test says p = 0.0120. The gates disagree, so no edge is claimed. |
+| **[cuda-matmul](https://github.com/Hill-Sudani/cuda-matmul)** | C++ · CUDA · Nsight Compute | Tiled 248.249 ms against cuBLAS at 35.690 ms for N=4096. Measured arithmetic intensity is 14.940 FLOP/byte against a 31.995 ridge point, so the kernel is memory-bound and tiling could never have saved it. |
+| **[qlora-finetuning](https://github.com/Hill-Sudani/qlora-finetuning)** | PyTorch · transformers · peft · bitsandbytes | GPT-2 medium with LoRA reaches 12.74 perplexity, beating GPT-2 small with *full* fine-tuning at 15.53 on the same card. Scale beat method. |
+| **[nn-from-scratch](https://github.com/Hill-Sudani/nn-from-scratch)** | NumPy | 97.01% test accuracy, with a per-class range from 95.24% on digit 9 to 98.88% on digit 0. Every gradient checked against a finite-difference estimate. |
 
-## Tech Stack
+Every one of them carries `scripts/verify.py`. Four recompute the published
+numbers from stored artifacts and check those artifacts against recorded SHA-256
+hashes; the fifth runs five behavioural checks that catch silent training
+failures. They are not test suites. A test suite checks that the code is
+correct — these check that the numbers in the write-up are the numbers the
+artifacts actually contain.
 
-**Languages**  
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
-![C/C++](https://img.shields.io/badge/C%2FC%2B%2B-00599C?style=flat&logo=cplusplus&logoColor=white)
-![CUDA](https://img.shields.io/badge/CUDA-76B900?style=flat&logo=nvidia&logoColor=white)
+```bash
+python induction-heads/scripts/verify.py
+```
 
-**Machine Learning**  
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-negative-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-negative-light.svg">
+  <img alt="Section: Negative Results" src="assets/section-negative-dark.svg" width="100%">
+</picture>
 
-**Quant / Statistics**  
-![pandas](https://img.shields.io/badge/pandas-150458?style=flat&logo=pandas&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
-![statsmodels](https://img.shields.io/badge/statsmodels-4051B5?style=flat)
+The negative results are load-bearing. They are what make the positive ones
+worth believing.
 
-**Systems / Cloud**  
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
-![Oracle Cloud](https://img.shields.io/badge/Oracle%20Cloud-F80000?style=flat&logo=oracle&logoColor=white)
-![NVIDIA Nsight](https://img.shields.io/badge/NVIDIA%20Nsight-76B900?style=flat&logo=nvidia&logoColor=white)
+- **My own CUDA optimisation made training 6.04× slower.** The kernel really was
+  faster in isolation. The layer matrices are small, and the deliberately
+  transparent `ctypes` bridge pays allocation and PCIe transfer on every one of
+  11,256 calls.
+- **Ablating three control heads cost 33.08 points against 34.17 for three real
+  induction heads.** A gap of about one point. Head specificity is reported as
+  mixed rather than clean.
+- **The generalisation test reached 43.75% against a preregistered 80% bar.** Far
+  above the 3.125% chance level, and still a miss. The bar was declared before
+  the test ran, and the result is written up as a failure rather than quietly
+  dropped.
+- **The sophisticated trading model lost to its own baseline.** Static OLS ranked
+  first at 0.184 net Sharpe. No threshold was moved afterwards and no losing year
+  was deleted.
+- **The from-scratch GPT never grew the circuit it was probed for.** Previous-token
+  heads at 0.95, induction at 0.0124 against 0.0050 chance. TinyShakespeare
+  contains almost no exact repetition, so nothing ever paid for an induction
+  circuit — which sharpens the finding in `induction-heads` rather than
+  contradicting it.
 
-## Contact
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-toolchain-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-toolchain-light.svg">
+  <img alt="Section: Toolchain" src="assets/section-toolchain-dark.svg" width="100%">
+</picture>
 
-[Email](mailto:hsudani@asu.edu) · [LinkedIn](https://www.linkedin.com/in/hill-sudani-07614038a/) · Portfolio: coming soon
+<div align="center">
 
-<!-- Replace "Portfolio: coming soon" with [Portfolio](https://your-domain.com) when the site is live. -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python%2Cpytorch%2Csklearn%2Cc%2Ccpp%2Cjava%2Cgit%2Cgithub%2Clinux%2Cbash%2Cpowershell%2Cvscode&theme=dark&perline=12">
+  <img alt="Python, PyTorch, scikit-learn, C, C++, Java, Git, GitHub, Linux, Bash, PowerShell, VS Code" src="https://skillicons.dev/icons?i=python%2Cpytorch%2Csklearn%2Cc%2Ccpp%2Cjava%2Cgit%2Cgithub%2Clinux%2Cbash%2Cpowershell%2Cvscode&theme=light&perline=12">
+</picture>
+
+<br>
+
+<img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white">
+<img alt="CUDA" src="https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white">
+<img alt="pandas" src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white">
+<img alt="SciPy" src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white">
+<img alt="statsmodels" src="https://img.shields.io/badge/statsmodels-4051B5?style=flat-square">
+<img alt="Hugging Face Transformers" src="https://img.shields.io/badge/transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black">
+<img alt="Nsight Compute" src="https://img.shields.io/badge/Nsight_Compute-76B900?style=flat-square&logo=nvidia&logoColor=white">
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-activity-light.svg">
+  <img alt="Section: Activity" src="assets/section-activity-dark.svg" width="100%">
+</picture>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Hill-Sudani&theme=github_dark">
+  <img alt="GitHub profile summary for Hill-Sudani" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Hill-Sudani&theme=github_light" width="100%">
+</picture>
+
+
+</div>
+
+---
+
+<div align="center">
+
+**Hill Sudani** · CS junior, Arizona State University · graduating May 2028 · F-1, CPT-eligible<br>
+Looking for **Summer 2027** internships in ML research, quantitative research, and software engineering.
+
+<a href="mailto:hsudani@asu.edu"><img alt="Email hsudani@asu.edu" src="https://img.shields.io/badge/hsudani@asu.edu-F2A93B?style=flat-square&logo=gmail&logoColor=0D131C"></a> <a href="https://www.linkedin.com/in/hill-sudani-07614038a/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
+
+<sub>Everything in <code>assets/</code> is generated by <a href="scripts/generate_assets.py"><code>scripts/generate_assets.py</code></a> from <a href="data/metrics.json"><code>data/metrics.json</code></a> &middot; <a href="scripts/verify.py"><code>scripts/verify.py</code></a> re-renders them and checks that this README claims no number the data file does not contain.</sub>
+
+</div>

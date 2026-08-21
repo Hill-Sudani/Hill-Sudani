@@ -1,0 +1,420 @@
+{
+  "_comment": "Single source of truth for every number rendered anywhere in this profile. scripts/generate_assets.py reads this to build assets/*.svg. scripts/verify.py reads it to prove README.md makes no numeric claim that does not appear here, and re-renders the assets to prove they are in sync. Change a number here, regenerate, and both the images and the check follow.",
+  "profile": {
+    "name": "Hill Sudani",
+    "handle": "Hill-Sudani",
+    "school": "Arizona State University",
+    "school_short": "ASU",
+    "standing": "CS junior",
+    "gpa": "3.83",
+    "graduation": "May 2028",
+    "work_authorization": "F-1, CPT-eligible",
+    "targeting": "Summer 2027",
+    "roles": "ML research / quant research / SWE",
+    "email": "hsudani@asu.edu",
+    "linkedin": "https://www.linkedin.com/in/hill-sudani-07614038a/",
+    "public_repo_count": "5"
+  },
+  "thesis": {
+    "question": "What is actually happening inside a neural network, and does the story survive contact with real hardware, real circuits, and real pretrained models?",
+    "arc_length": "4",
+    "source": "D:/Documents/ECOSYSTEM.md"
+  },
+  "arc": [
+    {
+      "n": "01",
+      "level": "GRADIENT",
+      "repo": "nn-from-scratch",
+      "blurb": "Manual backprop in NumPy",
+      "question": "Can I derive and implement backpropagation with no framework at all?",
+      "metric": "97.01%",
+      "metric_label": "MNIST test acc",
+      "result_line_1": "784-128-64-10 in pure NumPy. No autograd, no optimizer object, no framework loss.",
+      "result_line_2": "Every gradient hand-derived, then checked against finite differences.",
+      "handoff": "hands forward   a workload whose eight matmuls are known exactly",
+      "tests": "9",
+      "source": "nn-from-scratch/artifacts/metrics.json",
+      "facts": [
+        {
+          "value": "97.01%",
+          "label": "final test accuracy over all 10,000 test images"
+        },
+        {
+          "value": "0.5823",
+          "label": "epoch 1 training loss"
+        },
+        {
+          "value": "0.0976",
+          "label": "epoch 10 training loss"
+        },
+        {
+          "value": "95.24%",
+          "label": "lowest per-class accuracy, digit 9"
+        },
+        {
+          "value": "98.88%",
+          "label": "highest per-class accuracy, digit 0"
+        }
+      ]
+    },
+    {
+      "n": "02",
+      "level": "HARDWARE",
+      "repo": "cuda-matmul",
+      "blurb": "Tiled CUDA kernels, cuBLAS baseline, measured roofline",
+      "question": "If I write the matrix multiply myself, can I make that network faster?",
+      "metric": "6.04x",
+      "metric_label": "SLOWDOWN",
+      "result_line_1": "The kernel got faster. The application got 6.04x slower.",
+      "result_line_2": "Nsight Compute puts both kernels memory-bound, not compute-bound.",
+      "handoff": "hands forward   the habit of measuring rather than assuming",
+      "tests": "7",
+      "source": "cuda-matmul/results/benchmark_results.csv",
+      "facts": [
+        {
+          "value": "248.249",
+          "label": "tiled CUDA milliseconds at N=4096"
+        },
+        {
+          "value": "35.690",
+          "label": "cuBLAS milliseconds at N=4096"
+        },
+        {
+          "value": "321.961",
+          "label": "naive CUDA milliseconds at N=4096"
+        },
+        {
+          "value": "14.38%",
+          "label": "tiled kernel throughput as a share of cuBLAS at N=4096"
+        },
+        {
+          "value": "0.554",
+          "label": "seconds per MNIST epoch, NumPy"
+        },
+        {
+          "value": "3.342",
+          "label": "seconds per MNIST epoch, custom CUDA binding"
+        },
+        {
+          "value": "6.04x",
+          "label": "end-to-end training slowdown caused by the ctypes bridge"
+        },
+        {
+          "value": "11,256",
+          "label": "matmul calls per run, each paying allocation and PCIe transfer"
+        },
+        {
+          "value": "443.24",
+          "label": "tiled kernel GFLOP/s measured by Nsight Compute"
+        },
+        {
+          "value": "14.940",
+          "label": "tiled arithmetic intensity in FLOP/byte"
+        },
+        {
+          "value": "13.863",
+          "label": "naive arithmetic intensity in FLOP/byte"
+        },
+        {
+          "value": "31.995",
+          "label": "GPU ridge point in FLOP/byte"
+        },
+        {
+          "value": "6.6",
+          "label": "NumPy and CUDA training paths agree on final loss to within 6.6e-10, so the slowdown compares two implementations of one computation"
+        }
+      ]
+    },
+    {
+      "n": "03",
+      "level": "CIRCUIT",
+      "repo": "induction-heads",
+      "blurb": "Causal interpretability of a small transformer",
+      "question": "What structure actually forms inside a two-layer transformer?",
+      "metric": "0.09%",
+      "metric_label": "AFTER ABLATION",
+      "result_line_1": "99.98% accuracy collapses to 0.09% when four induction heads are zeroed.",
+      "result_line_2": "A one-layer control, identical in every other respect, reaches 25.62%.",
+      "handoff": "hands forward   a probe design and a preregistered failure criterion",
+      "tests": "7",
+      "source": "induction-heads/artifacts/metrics/two_layer_ablation.csv",
+      "facts": [
+        {
+          "value": "99.98%",
+          "label": "two-layer held-out accuracy"
+        },
+        {
+          "value": "0.09%",
+          "label": "accuracy after zeroing all four layer-1 induction heads"
+        },
+        {
+          "value": "25.62%",
+          "label": "one-layer architectural control accuracy"
+        },
+        {
+          "value": "0.988",
+          "label": "layer-0 previous-token attention score"
+        },
+        {
+          "value": "0.946",
+          "label": "best layer-1 prefix-matching score"
+        },
+        {
+          "value": "0.872",
+          "label": "weakest of the four layer-1 induction head scores"
+        },
+        {
+          "value": "74.54",
+          "label": "accuracy points lost by ablating the single layer-0 previous-token head"
+        },
+        {
+          "value": "0.945",
+          "label": "prefix-matching score before that ablation"
+        },
+        {
+          "value": "0.211",
+          "label": "prefix-matching score after the circuit input is removed"
+        },
+        {
+          "value": "34.17",
+          "label": "points lost ablating three induction heads"
+        },
+        {
+          "value": "33.08",
+          "label": "points lost ablating three control heads, which is why specificity is reported as mixed"
+        },
+        {
+          "value": "43.75%",
+          "label": "accuracy on unseen token IDs"
+        },
+        {
+          "value": "3.125%",
+          "label": "chance level on that held-out token split"
+        },
+        {
+          "value": "80%",
+          "label": "preregistered OOD bar, declared before the test and not met"
+        }
+      ]
+    },
+    {
+      "n": "04",
+      "level": "PRETRAINED",
+      "repo": "qlora-finetuning",
+      "blurb": "From-scratch GPT plus LoRA and QLoRA across scales",
+      "question": "Do those circuits exist in real models, and does fine-tuning break them?",
+      "metric": "80.0%",
+      "metric_label": "FROM RANK 1",
+      "result_line_1": "A rank-1 adapter, 36,864 parameters, recovers 80.0% of full fine-tuning.",
+      "result_line_2": "No method damaged the pretrained circuits. All three left them stronger.",
+      "handoff": "",
+      "tests": "5 behavioural checks",
+      "source": "qlora-finetuning/results/part2/",
+      "facts": [
+        {
+          "value": "36,864",
+          "label": "trainable parameters in the rank-1 adapter"
+        },
+        {
+          "value": "0.030%",
+          "label": "share of the model that rank-1 adapter represents"
+        },
+        {
+          "value": "80.0%",
+          "label": "of full fine-tuning's gain recovered by rank 1, measured in log-loss space"
+        },
+        {
+          "value": "95.4%",
+          "label": "recovered by rank 32"
+        },
+        {
+          "value": "17.27",
+          "label": "rank-1 validation perplexity"
+        },
+        {
+          "value": "15.91",
+          "label": "rank-32 validation perplexity"
+        },
+        {
+          "value": "15.53",
+          "label": "GPT-2 small full fine-tuning perplexity"
+        },
+        {
+          "value": "26.40",
+          "label": "untrained base perplexity"
+        },
+        {
+          "value": "12.74",
+          "label": "GPT-2 medium with LoRA, beating small with full fine-tuning on the same card"
+        },
+        {
+          "value": "0.22%",
+          "label": "share of GPT-2 medium trained by that LoRA run"
+        },
+        {
+          "value": "5766",
+          "label": "megabytes reserved by full fine-tuning on a 4096 MB card, silently paged through host RAM"
+        },
+        {
+          "value": "4096",
+          "label": "megabytes of VRAM actually present"
+        },
+        {
+          "value": "10.67M",
+          "label": "parameters in the from-scratch 6-layer GPT"
+        },
+        {
+          "value": "0.95",
+          "label": "peak previous-token score in the scratch model"
+        },
+        {
+          "value": "0.0124",
+          "label": "peak induction score in the scratch model"
+        },
+        {
+          "value": "0.0050",
+          "label": "chance induction level for that probe"
+        },
+        {
+          "value": "0.93",
+          "label": "GPT-2 induction score under the same probe"
+        },
+        {
+          "value": "11.31",
+          "label": "GPT-2 in-context-learning score"
+        },
+        {
+          "value": "31.7%",
+          "label": "of GPT-2 small is embeddings, which 4-bit quantisation never touches"
+        },
+        {
+          "value": "0.022",
+          "label": "induction score lost to quantisation alone, before any training step"
+        }
+      ]
+    }
+  ],
+  "off_arc": {
+    "n": "05",
+    "level": "OUTSIDE THE ARC / QUANTITATIVE",
+    "repo": "stat-arb-kalman",
+    "blurb": "Cointegration pairs trading with rigorous overfitting controls",
+    "question": "Can I tell when my own result is not real?",
+    "metric": "0.184",
+    "metric_label": "BEST NET SHARPE",
+    "result_line_1": "The static baseline beat the Kalman filter the project was built for.",
+    "result_line_2": "Two predeclared gates disagreed, so the finding is: no edge in this sample.",
+    "tests": "15",
+    "source": "stat-arb-kalman/artifacts/",
+    "facts": [
+      {
+        "value": "0.184",
+        "label": "static baseline out-of-sample net Sharpe, best of the three models"
+      },
+      {
+        "value": "-0.261",
+        "label": "adaptive Kalman net Sharpe"
+      },
+      {
+        "value": "-0.573",
+        "label": "neural challenger net Sharpe"
+      },
+      {
+        "value": "10.4%",
+        "label": "deflated Sharpe probability for the static model, short of its 95% gate"
+      },
+      {
+        "value": "0.0120",
+        "label": "permutation p-value for the static model, which passes its gate"
+      },
+      {
+        "value": "0.7671",
+        "label": "permutation p-value for the Kalman model"
+      },
+      {
+        "value": "2,000",
+        "label": "timing permutations run inside each test year"
+      },
+      {
+        "value": "15",
+        "label": "declared trials the deflated Sharpe corrects for"
+      },
+      {
+        "value": "3.37",
+        "label": "percentage points of cumulative return that costs erased from the neural model"
+      },
+      {
+        "value": "0.0369",
+        "label": "Engle-Granger p-value for the selected XLI-VIS pair"
+      }
+    ]
+  },
+  "negative_results": [
+    {
+      "claim": "My own CUDA optimisation made training 6.04x slower.",
+      "detail": "The kernel really was faster in isolation. The layer matrices are small, and the deliberately transparent ctypes bridge pays allocation and PCIe transfer on every one of 11,256 calls.",
+      "repo": "cuda-matmul"
+    },
+    {
+      "claim": "Ablating three control heads cost 33.08 points against 34.17 for three real induction heads.",
+      "detail": "A gap of about one point. Head specificity is reported as mixed rather than clean.",
+      "repo": "induction-heads"
+    },
+    {
+      "claim": "The generalisation test reached 43.75% against a preregistered 80% bar.",
+      "detail": "Far above the 3.125% chance level, and still a miss. The bar was declared before the test ran, and the result is written up as a failure rather than quietly dropped.",
+      "repo": "induction-heads"
+    },
+    {
+      "claim": "The sophisticated trading model lost to its own baseline.",
+      "detail": "Static OLS ranked first at 0.184 net Sharpe. No threshold was moved afterwards and no losing year was deleted.",
+      "repo": "stat-arb-kalman"
+    },
+    {
+      "claim": "The from-scratch GPT never grew the circuit it was probed for.",
+      "detail": "Previous-token heads at 0.95, induction at 0.0124 against 0.0050 chance. TinyShakespeare contains almost no exact repetition, so nothing ever paid for an induction circuit.",
+      "repo": "qlora-finetuning"
+    }
+  ],
+  "verification": {
+    "headline": "Every repository carries scripts/verify.py.",
+    "detail": "Four of them recompute the published numbers from stored artifacts and check those artifacts against recorded SHA-256 hashes. They are not test suites. A test suite checks that the code is correct; these check that the numbers in the write-up are the numbers the artifacts actually contain.",
+    "repos_with_verify": "5",
+    "total_tests": "38"
+  },
+  "stack": {
+    "skillicons": "python,pytorch,sklearn,c,cpp,java,git,github,linux,bash,powershell,vscode",
+    "shields_extra": [
+      {
+        "name": "NumPy",
+        "color": "013243",
+        "logo": "numpy"
+      },
+      {
+        "name": "CUDA",
+        "color": "76B900",
+        "logo": "nvidia"
+      },
+      {
+        "name": "pandas",
+        "color": "150458",
+        "logo": "pandas"
+      },
+      {
+        "name": "SciPy",
+        "color": "8CAAE6",
+        "logo": "scipy"
+      },
+      {
+        "name": "statsmodels",
+        "color": "4051B5",
+        "logo": ""
+      },
+      {
+        "name": "Nsight Compute",
+        "color": "76B900",
+        "logo": "nvidia"
+      }
+    ]
+  }
+}
