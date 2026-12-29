@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generate every SVG in assets/ from data/metrics.json.
 
+The contribution grid is the one exception: it reads data/contributions.json.
+
 Nothing in assets/ is hand-edited. Change a number in data/metrics.json, run
 this, and the images follow. scripts/verify.py re-runs this into a temporary
 directory and byte-diffs the result against assets/, so a stale asset is a
@@ -15,12 +17,14 @@ through <picture> with prefers-color-scheme.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 METRICS = ROOT / "data" / "metrics.json"
+CONTRIBUTIONS = ROOT / "data" / "contributions.json"
 ASSETS = ROOT / "assets"
 
 MONO = ("ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono',"
@@ -282,6 +286,68 @@ def build_arc(theme: str, m: dict) -> str:
     return document(W, H, "\n".join(out), "".join(defs))
 
 
+# --------------------------------------------------------- contribution grid
+
+def build_contributions(theme: str, cal: dict) -> str:
+    c = THEMES[theme]
+    weeks = cal["weeks"]
+    start = datetime.date.fromisoformat(cal["start"])
+    W, H = 1000, 216
+    cell, step, x0, y0 = 14, 17, 62, 48
+    x1 = x0 + len(weeks) * step - (step - cell)
+    dur = 7
+    levels = [None, "0.30", "0.52", "0.76", "1"]
+    out = []
+
+    # A scan line crosses the year; each active day brightens as it passes.
+    defs = (
+        '<defs><style>\n'
+        '  @keyframes scan-cell { 0%, 14%, 100% { fill: ' + c["amber"] + ' } 2% { fill: ' + c["cyan"] + ' } }\n'
+        f'  @keyframes scan-line {{ from {{ transform: translateX(0) }} to {{ transform: translateX({x1 - x0}px) }} }}\n'
+        f'  .day {{ fill: {c["amber"]}; animation: scan-cell {dur}s linear infinite backwards; }}\n'
+        f'  .scan {{ animation: scan-line {dur}s linear infinite; }}\n'
+        '  @media (prefers-reduced-motion: reduce) { .day { animation: none } .scan { display: none } }\n'
+        '</style></defs>\n'
+    )
+
+    out.append(f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" '
+               f'fill="{c["bg"]}" stroke="{c["rule"]}"/>')
+    for row, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        out.append(text(x0 - 10, y0 + row * step + 11, label, size=10,
+                        fill=c["dim"], anchor="end"))
+
+    for i, week in enumerate(weeks):
+        x = x0 + i * step
+        for j, level in enumerate(week):
+            y = y0 + j * step
+            day = start + datetime.timedelta(days=i * 7 + j)
+            if day.day == 1 and x + 24 < W:
+                out.append(text(x, y0 - 12, day.strftime("%b"), size=10, fill=c["dim"]))
+            out.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" '
+                       f'fill="{c["panel"]}" stroke="{c["rule"]}" stroke-width="0.6"/>')
+            if level != "0":
+                delay = dur * (x - x0) / (x1 - x0)
+                out.append(f'<rect class="day" x="{x}" y="{y}" width="{cell}" height="{cell}" '
+                           f'rx="3" opacity="{levels[int(level)]}" '
+                           f'style="animation-delay:{delay:.2f}s"/>')
+
+    out.append(f'<rect class="scan" x="{x0 - 1}" y="{y0 - 5}" width="2" '
+               f'height="{7 * step + 7}" rx="1" fill="{c["cyan"]}" opacity="0.7"/>')
+
+    ly = y0 + 7 * step + 16
+    lx = x1 - 5 * step - 34
+    out.append(text(lx - 8, ly + 11, "Less", size=10, fill=c["dim"], anchor="end"))
+    for k, op in enumerate(levels):
+        x = lx + k * step
+        out.append(f'<rect x="{x}" y="{ly}" width="{cell}" height="{cell}" rx="3" '
+                   f'fill="{c["panel"]}" stroke="{c["rule"]}" stroke-width="0.6"/>')
+        if op:
+            out.append(f'<rect x="{x}" y="{ly}" width="{cell}" height="{cell}" rx="3" '
+                       f'fill="{c["amber"]}" opacity="{op}"/>')
+    out.append(text(lx + 5 * step + 5, ly + 11, "More", size=10, fill=c["dim"]))
+    return document(W, H, "\n".join(out), defs)
+
+
 # -------------------------------------------------------------- section rules
 
 def build_section(theme: str, label: str, accent_key: str) -> str:
@@ -322,11 +388,13 @@ def main() -> int:
     out_dir = pathlib.Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     m = json.loads(METRICS.read_text(encoding="utf-8"))
+    cal = json.loads(CONTRIBUTIONS.read_text(encoding="utf-8"))
 
     written = []
     for theme in THEMES:
         written.append((f"hero-{theme}.svg", build_hero(theme, m)))
         written.append((f"arc-{theme}.svg", build_arc(theme, m)))
+        written.append((f"contributions-{theme}.svg", build_contributions(theme, cal)))
         for slug, label, accent in SECTIONS:
             written.append((f"section-{slug}-{theme}.svg",
                             build_section(theme, label, accent)))
