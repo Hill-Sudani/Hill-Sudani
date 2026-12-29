@@ -151,8 +151,7 @@ def build_hero(theme: str, m: dict) -> str:
                     size=14.5, fill=c["muted"]))
 
     # ---- status chips
-    chips = [p["graduation"].upper(), p["work_authorization"].upper(),
-             f'TARGETING {p["targeting"].upper()}']
+    chips = [p["graduation"].upper(), f'TARGETING {p["targeting"].upper()}']
     cx = 52
     for label in chips:
         w = len(label) * 6.9 + 26

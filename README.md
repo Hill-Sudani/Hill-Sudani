@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Hill Sudani — CS junior at Arizona State University, GPA 3.83, graduating May 2028. Mechanistic interpretability, GPU systems, and quantitative research. F-1, CPT-eligible, targeting Summer 2027." src="assets/hero-dark.svg" width="100%">
+  <img alt="Hill Sudani — CS junior at Arizona State University, GPA 3.83, graduating May 2028. Mechanistic interpretability, GPU systems, and quantitative research. Targeting Summer 2027." src="assets/hero-dark.svg" width="100%">
 </picture>
 
 <div align="center">

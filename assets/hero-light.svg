@@ -55,10 +55,8 @@
 <text x="52" y="192" font-family="ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" fill="#44566B">mechanistic interpretability · GPU systems · quantitative research</text>
 <rect x="52" y="222" width="81.2" height="28" rx="14" fill="#F6F8FA" stroke="#D5DDE5"/>
 <text x="92.6" y="240" font-family="ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#66788D" text-anchor="middle" letter-spacing="1.4">MAY 2028</text>
-<rect x="143.2" y="222" width="143.3" height="28" rx="14" fill="#F6F8FA" stroke="#D5DDE5"/>
-<text x="214.85" y="240" font-family="ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#66788D" text-anchor="middle" letter-spacing="1.4">F-1, CPT-ELIGIBLE</text>
-<rect x="296.5" y="222" width="170.9" height="28" rx="14" fill="#F6F8FA" stroke="#D5DDE5"/>
-<text x="381.95" y="240" font-family="ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#66788D" text-anchor="middle" letter-spacing="1.4">TARGETING SUMMER 2027</text>
+<rect x="143.2" y="222" width="170.9" height="28" rx="14" fill="#F6F8FA" stroke="#D5DDE5"/>
+<text x="228.64999999999998" y="240" font-family="ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#66788D" text-anchor="middle" letter-spacing="1.4">TARGETING SUMMER 2027</text>
 <rect x="726" y="34" width="241.60000000000002" height="241.60000000000002" rx="8" fill="#FBFCFD" stroke="#D5DDE5"/>
 <rect x="736.0" y="44.0" width="17" height="17" rx="2" fill="#44566B" opacity="0.24"/>
 <rect x="754.6" y="44.0" width="17" height="17" rx="2" fill="#D5DDE5" opacity="0.40"/>

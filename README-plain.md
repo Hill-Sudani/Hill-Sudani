@@ -1,7 +1,7 @@
 # Hill Sudani
 
 CS junior at Arizona State University, GPA 3.83, graduating May 2028.
-F-1, CPT-eligible. Targeting **Summer 2027** internships in ML research,
+Targeting **Summer 2027** internships in ML research,
 quantitative research, and software engineering.
 
 Mechanistic interpretability, GPU systems, and quantitative research.
