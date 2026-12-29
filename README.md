@@ -128,6 +128,8 @@ worth believing.
 <img alt="statsmodels" src="https://img.shields.io/badge/statsmodels-4051B5?style=flat-square">
 <img alt="Hugging Face Transformers" src="https://img.shields.io/badge/transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black">
 <img alt="Nsight Compute" src="https://img.shields.io/badge/Nsight_Compute-76B900?style=flat-square&logo=nvidia&logoColor=white">
+<img alt="SQL" src="https://img.shields.io/badge/SQL-336791?style=flat-square">
+<img alt="AWS" src="https://img.shields.io/badge/AWS-FF9900?style=flat-square">
 
 </div>
 
@@ -139,10 +141,9 @@ worth believing.
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Hill-Sudani&theme=github_dark">
-  <img alt="GitHub profile summary for Hill-Sudani" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Hill-Sudani&theme=github_light" width="100%">
-</picture>
+<img alt="GitHub contributions in the last year" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub-contributions-api.jogruber.de%2Fv4%2FHill-Sudani%3Fy%3Dlast&query=%24.total.lastYear&label=contributions%20in%20the%20last%20year&color=F2A93B&style=flat-square&labelColor=0D131C">
+<img alt="Number of public repositories" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FHill-Sudani&query=%24.public_repos&label=public%20repos&color=3FC1C9&style=flat-square&labelColor=0D131C">
+<img alt="Year joined GitHub" src="https://img.shields.io/badge/on_GitHub_since-2020-F2545B?style=flat-square&labelColor=0D131C">
 
 
 </div>
@@ -151,7 +152,7 @@ worth believing.
 
 <div align="center">
 
-**Hill Sudani** · CS junior, Arizona State University · graduating May 2028 · F-1, CPT-eligible<br>
+**Hill Sudani** · CS junior, Arizona State University · graduating May 2028<br>
 Looking for **Summer 2027** internships in ML research, quantitative research, and software engineering.
 
 <a href="mailto:hsudani@asu.edu"><img alt="Email hsudani@asu.edu" src="https://img.shields.io/badge/hsudani@asu.edu-F2A93B?style=flat-square&logo=gmail&logoColor=0D131C"></a> <a href="https://www.linkedin.com/in/hill-sudani-07614038a/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
