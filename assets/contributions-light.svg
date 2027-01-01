@@ -631,6 +631,8 @@
 <rect x="946" y="99" width="14" height="14" rx="3" fill="#F6F8FA" stroke="#D5DDE5" stroke-width="0.6"/>
 <rect class="day" x="946" y="99" width="14" height="14" rx="3" opacity="0.76" style="animation-delay:6.89s"/>
 <rect x="946" y="116" width="14" height="14" rx="3" fill="#F6F8FA" stroke="#D5DDE5" stroke-width="0.6"/>
+<text x="946" y="36" font-family="ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#66788D">Jan</text>
+<rect x="946" y="133" width="14" height="14" rx="3" fill="#F6F8FA" stroke="#D5DDE5" stroke-width="0.6"/>
 <rect class="scan" x="61" y="43" width="2" height="126" rx="1" fill="#0E7C86" opacity="0.7"/>
 <text x="833" y="194" font-family="ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#66788D" text-anchor="end">Less</text>
 <rect x="841" y="183" width="14" height="14" rx="3" fill="#F6F8FA" stroke="#D5DDE5" stroke-width="0.6"/>
